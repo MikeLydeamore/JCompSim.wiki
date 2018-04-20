@@ -12,7 +12,28 @@ The states JSON lists each state of the model and it's initial value. An example
 This defines 3 states: S, I and R with initial values 90, 10 and 0 respectively.
 
 ## Transitions
-The transitions JSON is slightly more involved. There are currently two types of transition implemented in the JSON system: Individual and Mass-Action transitions. Both types of transitions require a `source_state`, a `destination_state`, and a `parameter`. For an Individual transition, the `transition_type: "individual"` must be specified. For a mass-action transition, the `transition_type: "mass-action"` must be specified. Mass action transitions can also have an array of `governing_states` that are used to determine the mass for the action. For the SIR model, the following transitions JSON is used:
+The transitions JSON is slightly more involved. All types of transitions require:  
+* `source_state`,
+* `destination_state`,
+* `parameter`. 
+
+
+Additionally, one must specify the type of transition. The following type of transitions are available:
+* Individual:  
+  Specify `"transition_type": "individual"`  
+  Rate will be of the form `parameter * source_state`.
+* Mass Action:  
+  Specify `"transition_type": "mass-action"`  
+  Optional `"governing_states": ["list", "of", "states"]`  
+  Rate will be of the form `parameter * source_state * sum(governing_states)`.
+
+* Constant:  
+  Specify `"transition_type": "constant"`  
+  Rate will be of the form `parameter * Indicator(source_state > 0)`.
+
+### Example
+
+For the SIR model, the following transitions JSON is used:
 
     [
 	{
